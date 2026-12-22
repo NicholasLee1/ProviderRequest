@@ -1,0 +1,502 @@
+[
+  {
+    "id": "organization",
+    "title": "Provider Organization Information",
+    "fields": [
+      {
+        "id": "organizationName",
+        "label": "Legal organization name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "tin",
+        "label": "Tax Identification Number (TIN)",
+        "type": "text",
+        "required": true,
+        "pattern": "[0-9]{2}-?[0-9]{7}",
+        "formatHelp": "Enter nine digits, with or without a hyphen.",
+        "inputMode": "numeric",
+        "maxLength": 10
+      },
+      {
+        "id": "npi",
+        "label": "National Provider Identifier (NPI) – Organization (Type 2)",
+        "type": "text",
+        "required": true,
+        "pattern": "[0-9]{10}",
+        "formatHelp": "Enter the organization’s 10-digit NPI.",
+        "inputMode": "numeric",
+        "maxLength": 10
+      },
+      {
+        "id": "organizationType",
+        "label": "Organization type",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Hospital / Health System",
+          "Physician Group",
+          "Clinic / Ambulatory",
+          "Behavioral Health",
+          "Other"
+        ]
+      },
+      {
+        "id": "organizationTypeOther",
+        "label": "Other organization type",
+        "type": "text",
+        "required": true,
+        "when": {
+          "field": "organizationType",
+          "value": "Other"
+        }
+      },
+      {
+        "title": "Organization Contact Information",
+        "fields": [
+          {
+            "id": "organizationStreet",
+            "label": "Street",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "organizationCity",
+            "label": "City",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "organizationState",
+            "label": "State",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "organizationZip",
+            "label": "ZIP code",
+            "type": "text",
+            "required": true,
+            "pattern": "[0-9]{5}(-[0-9]{4})?",
+            "maxLength": 10,
+            "formatHelp": "Enter a 5-digit ZIP code or ZIP+4.",
+            "inputMode": "numeric"
+          },
+          {
+            "id": "organizationPhone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "requester",
+    "title": "Requesting Individual",
+    "fields": [
+      {
+        "id": "requesterName",
+        "label": "Full name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "requesterRole",
+        "label": "Title / Role",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "requesterEmail",
+        "label": "Email address",
+        "type": "email",
+        "required": true
+      },
+      {
+        "id": "requesterPhone",
+        "label": "Phone number",
+        "type": "tel",
+        "required": true
+      },
+      {
+        "id": "requesterRelationship",
+        "label": "Relationship to organization",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Employee",
+          "Contractor / Vendor",
+          "Other"
+        ]
+      },
+      {
+        "id": "requesterRelationshipOther",
+        "label": "Other relationship",
+        "type": "text",
+        "required": true,
+        "when": {
+          "field": "requesterRelationship",
+          "value": "Other"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ehr",
+    "title": "Technical / EHR System Information",
+    "fields": [
+      {
+        "id": "ehrName",
+        "label": "Primary EHR / Clinical system name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "ehrVendor",
+        "label": "EHR vendor",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "ehrVersion",
+        "label": "EHR version (if known)",
+        "type": "text"
+      },
+      {
+        "id": "isVendorRequest",
+        "label": "Is this request being made by an EHR vendor or integration partner?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "title": "Vendor / Integration Partner",
+        "fields": [
+          {
+            "id": "partnerName",
+            "label": "Vendor / integration partner name",
+            "type": "text",
+            "required": true,
+            "when": {
+              "field": "isVendorRequest",
+              "value": "Yes"
+            }
+          },
+          {
+            "id": "partnerContactName",
+            "label": "Vendor contact full name",
+            "type": "text",
+            "required": true,
+            "when": {
+              "field": "isVendorRequest",
+              "value": "Yes"
+            }
+          },
+          {
+            "id": "partnerEmail",
+            "label": "Vendor contact email",
+            "type": "email",
+            "required": true,
+            "when": {
+              "field": "isVendorRequest",
+              "value": "Yes"
+            }
+          },
+          {
+            "id": "partnerPhone",
+            "label": "Vendor contact phone",
+            "type": "tel",
+            "required": true,
+            "when": {
+              "field": "isVendorRequest",
+              "value": "Yes"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "integration",
+    "title": "API Integration Details",
+    "fields": [
+      {
+        "id": "intendedDataUses",
+        "label": "Intended use of data",
+        "type": "multiple",
+        "required": true,
+        "options": [
+          "Direct patient care",
+          "Care coordination",
+          "Prior authorization support",
+          "Population health / analytics",
+          "Other"
+        ]
+      },
+      {
+        "id": "intendedDataUsesOther",
+        "label": "Other intended use of data",
+        "type": "text",
+        "required": true,
+        "when": {
+          "field": "intendedDataUses",
+          "value": "Other"
+        }
+      },
+      {
+        "id": "integrationMethod",
+        "label": "Expected integration method",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "EHR-integrated workflow",
+          "Standalone application",
+          "Middleware / integration engine",
+          "Other"
+        ],
+        "help": "The FHIR API currently supports backend services (system-to-system) integration using OpenID Connect 1.0 and OAuth 2.0."
+      },
+      {
+        "id": "integrationMethodOther",
+        "label": "Other integration method",
+        "type": "text",
+        "required": true,
+        "when": {
+          "field": "integrationMethod",
+          "value": "Other"
+        }
+      },
+      {
+        "id": "environments",
+        "label": "Requested environment(s)",
+        "type": "multiple",
+        "required": true,
+        "options": [
+          "Beta (testing)",
+          "Production (live)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "attribution",
+    "title": "Patient Attribution and Access Justification",
+    "description": "Describe your organization’s processes without including patient information.",
+    "fields": [
+      {
+        "id": "treatmentRelationship",
+        "label": "How does your organization establish a treatment relationship with patients?",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "authorizedAccess",
+        "label": "How will your system ensure that only authorized users access patient data?",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Security and Compliance",
+    "fields": [
+      {
+        "id": "hipaaCompliance",
+        "label": "Does your organization comply with HIPAA requirements?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "id": "roleBasedAccess",
+        "label": "Does your organization have role-based access controls in place?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "id": "maintainsAuditLogs",
+        "label": "Do you maintain audit logs of system access?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "title": "Security Contact",
+        "fields": [
+          {
+            "id": "securityContactName",
+            "label": "Full name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "securityContactEmail",
+            "label": "Email",
+            "type": "email",
+            "required": true
+          },
+          {
+            "id": "securityContactPhone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contacts",
+    "title": "Primary Contacts",
+    "fields": [
+      {
+        "title": "Technical Contact",
+        "fields": [
+          {
+            "id": "technicalContactName",
+            "label": "Full name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "technicalContactTitle",
+            "label": "Title",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "technicalContactEmail",
+            "label": "Email",
+            "type": "email",
+            "required": true
+          },
+          {
+            "id": "technicalContactPhone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ]
+      },
+      {
+        "title": "Implementation / Project Contact",
+        "fields": [
+          {
+            "id": "projectContactName",
+            "label": "Full name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "projectContactTitle",
+            "label": "Title",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "projectContactEmail",
+            "label": "Email",
+            "type": "email",
+            "required": true
+          },
+          {
+            "id": "projectContactPhone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ]
+      },
+      {
+        "title": "Operation / Business Contact",
+        "fields": [
+          {
+            "id": "businessContactName",
+            "label": "Full name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "businessContactTitle",
+            "label": "Title",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "businessContactEmail",
+            "label": "Email",
+            "type": "email",
+            "required": true
+          },
+          {
+            "id": "businessContactPhone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "attestations",
+    "title": "Attestations and Agreements",
+    "description": "By submitting this form, the organization attests that:",
+    "statements": [
+      "The information provided is accurate and complete.",
+      "The organization is an in-network provider or authorized partner.",
+      "Access will only be used for treatment, payment, or healthcare operations as permitted.",
+      "The organization will comply with all applicable privacy and security requirements.",
+      "The organization understands that patient data may be unavailable if a member has opted out."
+    ],
+    "fields": [
+      {
+        "id": "attestationAccepted",
+        "label": "I confirm all five statements above on behalf of my organization.",
+        "type": "checkbox",
+        "required": true
+      },
+      {
+        "id": "printedName",
+        "label": "Printed name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "signature",
+        "label": "Signature (type your full name)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "signerTitle",
+        "label": "Title",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "signatureDate",
+        "label": "Date",
+        "type": "date",
+        "required": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+# Frontend dependencies and build output
+node_modules/
+/dist/
+/publish/
+
+# ASP.NET Core build output
+/backend/bin/
+/backend/obj/
+/backend/wwwroot/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+/backend/appsettings.Local.json
+
+# Generated request data
+*.csv
+.provider-request-*.tmp
+
+# Logs and local editor state
+*.log
+.vs/
+*.user
+*.suo

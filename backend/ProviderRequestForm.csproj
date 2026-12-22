@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../shared/form.json" LogicalName="ProviderRequestForm.Schema.json" />
+  </ItemGroup>
+
+  <Target Name="IncludeFrontend" AfterTargets="ComputeFilesToPublish">
+    <Error Condition="!Exists('../dist/index.html')" Text="Run npm run build in the project root before publishing." />
+    <ItemGroup>
+      <FrontendFiles Include="../dist/**/*" />
+      <ResolvedFileToPublish Include="@(FrontendFiles->'%(FullPath)')">
+        <RelativePath>wwwroot/%(RecursiveDir)%(Filename)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>
